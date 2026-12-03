@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Property Details | KARAN'S REAL ESTATE</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .details-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-btn {
+            border: none;
+            background: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .details-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .details-info h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .details-info p {
+            color: #777;
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+
+        .amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .amenities span {
+            padding: 13px 18px;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        .booking-box {
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 25px;
+            height: fit-content;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        .booking-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .booking-box label {
+            display: block;
+            margin: 15px 0 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .booking-box input,
+        .booking-box select {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .booking-box button {
+            background: #e63946;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 700px) {
+            .details-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">KARAN'S <span>REAL ESTATE</span></div>
+        <button class="back-btn" onclick="history.back()">← Back</button>
+    </header>
+
+    <main class="details-page">
+
+        <div class="gallery">
+            <img id="propertyImage" src="" alt="Property">
+        </div>
+
+        <div class="details-layout">
+
+            <section class="details-info">
+
+                <h1 id="propertyTitle">Property Name</h1>
+                <p id="propertyLocation"></p>
+
+                <h2>About this property</h2>
+
+                <p>
+                    Enjoy a comfortable and beautiful stay at this amazing
+                    property. Perfect for families, couples and travellers.
+                    Experience luxury, comfort and unforgettable memories.
+                </p>
+
+                <h2>Amenities</h2>
+
+                <div class="amenities">
+                    <span>📶 Free Wi-Fi</span>
+                    <span>🏊 Swimming Pool</span>
+                    <span>🚗 Parking</span>
+                    <span>❄️ Air Conditioning</span>
+                    <span>🍳 Kitchen</span>
+                    <span>📺 TV</span>
+                </div>
+
+            </section>
+
+            <aside class="booking-box">
+
+                <h2 id="propertyPrice">₹0 / night</h2>
+
+                <label>Check-in</label>
+                <input type="date" id="checkin">
+
+                <label>Check-out</label>
+                <input type="date" id="checkout">
+
+                <label>Guests</label>
+
+                <select id="guests">
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                </select>
+
+                <div id="bookingTotal" style="margin-top:20px;">
+                    Select dates to calculate price
+                </div>
+
+                <button onclick="bookProperty()">Book Now</button>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script>
+        const property = JSON.parse(
+            localStorage.getItem("selectedProperty") || "null"
+        );
+
+        if (property) {
+
+            document.getElementById("propertyImage").src = property.image;
+
+            document.getElementById("propertyTitle").textContent =
+                property.title;
+
+            document.getElementById("propertyLocation").textContent =
+                "📍 " + property.location;
+
+            document.getElementById("propertyPrice").textContent =
+                "₹" + property.price.toLocaleString("en-IN") + " / night";
+
+        } else {
+
+            document.querySelector(".details-page").innerHTML =
+                "<h2>Property not found. Please go back and select a property.</h2>";
+
+        }
+
+        function bookProperty() {
+
+            if (!property) return;
+
+            const checkin = document.getElementById("checkin").value;
+            const checkout = document.getElementById("checkout").value;
+            const guests = document.getElementById("guests").value;
+
+            if (!checkin || !checkout) {
+                alert("Please select check-in and check-out dates!");
+                return;
+            }
+
+            const start = new Date(checkin + "T00:00:00");
+            const end = new Date(checkout + "T00:00:00");
+
+            const nights = Math.round(
+                (end - start) / 86400000
+            );
+
+            if (nights <= 0) {
+                alert("Check-out date must be after check-in!");
+                return;
+            }
+
+            const total = property.price * nights;
+            const gst = total * 0.18;
+            const finalPrice = total + gst;
+            const bookingDetails = {
+    propertyTitle: property.title,
+    propertyLocation: property.location,
+    checkin: checkin,
+    checkout: checkout,
+    guests: guests,
+    nights: nights,
+    roomPrice: total,
+    gst: gst,
+    finalPrice: finalPrice
+};
+
+localStorage.setItem(
+    "bookingDetails",
+    JSON.stringify(bookingDetails)
+);
+
+            document.getElementById("bookingTotal").innerHTML =
+                `Nights: ${nights}<br>
+                Guests: ${guests}<br>
+                Room price: ₹${total.toLocaleString("en-IN")}<br>
+                GST (18%): ₹${gst.toLocaleString("en-IN")}<br>
+                <hr>
+                <h3>Total: ₹${finalPrice.toLocaleString("en-IN")}</h3>`;
+
+            alert("Booking amount calculated successfully!");
+            window.location.href = "booking.html";
+
+        }
+    </script>
+
+</body>
+</html>

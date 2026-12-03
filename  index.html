@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARAN'S REAL ESTATE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">KARAN'S <span>REAL ESTATE</span></div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search destinations...">
+        <button id="searchBtn">🔍</button>
+    </div>
+
+    <div class="nav-right">
+        <span>List your property</span>
+        <div class="profile">☰　👤</div>
+    </div>
+</header>
+
+<section class="categories" id="categories">
+    <button class="category active" data-category="All">🏠 All</button>
+    <button class="category" data-category="Trending">🔥 Trending</button>
+    <button class="category" data-category="Rooms">🛏️ Rooms</button>
+    <button class="category" data-category="Cities">🏙️ Iconic Cities</button>
+    <button class="category" data-category="Mountains">⛰️ Mountains</button>
+    <button class="category" data-category="Castles">🏰 Castles</button>
+    <button class="category" data-category="Pools">🏊 Amazing Pools</button>
+    <button class="category" data-category="Camping">🏕️ Camping</button>
+    <button class="category" data-category="Farms">🌳 Farms</button>
+    <button class="category" data-category="Domes">⛺ Domes</button>
+    <button class="category" data-category="Boats">🚤 Boats</button>
+</section>
+
+<div class="tax-bar">
+    <span>Display total after taxes</span>
+    <label class="switch">
+        <input type="checkbox" id="taxToggle">
+        <span class="slider"></span>
+    </label>
+</div>
+
+<main class="container">
+    <h2>Explore stays</h2>
+    <div class="property-grid" id="propertyGrid"></div>
+    <p id="noResults" class="no-results" hidden>No properties found. Try another search.</p>
+</main>
+
+<footer>
+    <div class="logo">KARAN'S <span>REAL ESTATE</span></div>
+    <p>Find your perfect place to stay.</p>
+    <p>© 2026 Karan's Real Estate. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
